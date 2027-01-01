@@ -32,6 +32,11 @@
                 android:text="＋ Nhập nhạc" />
 
             <Button
+                android:id="@+id/lyricsBtn"
+                style="@style/StudioButton"
+                android:text="📝 Lời" />
+
+            <Button
                 android:id="@+id/exportBtn"
                 style="@style/StudioButton"
                 android:text="⤴ Xuất" />
@@ -157,6 +162,76 @@
                 android:textColor="#FFFFFF" />
         </LinearLayout>
     </HorizontalScrollView>
+
+    <!-- Lời bài hát (nửa màn hình, bật bằng nút 📝 Lời) -->
+    <LinearLayout
+        android:id="@+id/lyricsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#111214"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1B1C20"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/lyricsEditBtn"
+                style="@style/StudioButton"
+                android:text="✎ Sửa lời" />
+
+            <Button
+                android:id="@+id/lyricsSmallerBtn"
+                style="@style/StudioButton"
+                android:minWidth="44dp"
+                android:text="A−" />
+
+            <Button
+                android:id="@+id/lyricsBiggerBtn"
+                style="@style/StudioButton"
+                android:minWidth="44dp"
+                android:text="A+" />
+
+            <Spinner
+                android:id="@+id/lyricsScrollSpinner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:popupBackground="#3A3D45" />
+
+            <Button
+                android:id="@+id/lyricsCloseBtn"
+                style="@style/StudioButton"
+                android:minWidth="44dp"
+                android:text="✕" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/lyricsScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <TextView
+                android:id="@+id/lyricsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:lineSpacingMultiplier="1.25"
+                android:paddingStart="16dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="200dp"
+                android:textColor="#EEEEEE"
+                android:textSize="24sp" />
+        </ScrollView>
+    </LinearLayout>
 
     <!-- Dòng thời gian -->
     <FrameLayout

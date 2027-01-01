@@ -79,6 +79,18 @@ public class StudioActivity extends Activity implements StudioEngine.Listener, T
     private Runnable pendingAfterPermission;
     private AlertDialog busyDialog;
     private boolean updatingUi;
+    // ---- lời bài hát
+    private View lyricsPanel;
+    private ScrollView lyricsScroll;
+    private TextView lyricsText;
+    private Spinner lyricsScrollSpinner;
+    private Lyrics lyrics = Lyrics.parse("");
+    private String lyricsRaw = "";
+    private int lyricsLine = -2;
+    private float lyricsScrollAcc;
+    private static final String P_LYR_SIZE = "studio_lyrics_size";
+    private static final String P_LYR_SPEED = "studio_lyrics_speed";
+    private static final float[] LYR_SPEEDS = {0f, 14f, 28f, 50f};   // dp mỗi giây
     private TextView busyText;
 
     // ================================================================== vòng đời
@@ -171,6 +183,7 @@ public class StudioActivity extends Activity implements StudioEngine.Listener, T
         rememberBtn.setOnClickListener(v -> rememberLatency());
         findViewById(R.id.trackMenuBtn).setOnClickListener(this::showTrackMenu);
         trackName.setOnClickListener(v -> renameTrack());
+        setupLyrics();
 
         openLastOrCreate();
     }
@@ -282,6 +295,7 @@ public class StudioActivity extends Activity implements StudioEngine.Listener, T
         prefs().edit().putString(P_LAST, p.dir.getAbsolutePath()).apply();
         projectBtn.setText("📁 " + p.name);
         computePeaksAsync(p.snapshot());
+        loadLyrics();
         onTrackSelected(null);
         timeline.post(timeline::zoomFit);
         refreshEmpty();
@@ -383,6 +397,7 @@ public class StudioActivity extends Activity implements StudioEngine.Listener, T
                 levelBar.setProgress(engine.isRecording() ? (int) (engine.level * 1000) : 0);
                 engine.level *= 0.9f;
                 if (engine.isPlaying() || engine.isRecording()) timeline.invalidate();
+                updateLyrics(pos * 1000L / rate);
             }
             handler.postDelayed(this, 33);
         }
@@ -677,6 +692,147 @@ public class StudioActivity extends Activity implements StudioEngine.Listener, T
             onTrackSelected(t);
             timeline.invalidate();
         });
+    }
+
+    // ================================================================== lời bài hát
+    private void setupLyrics() {
+        lyricsPanel = findViewById(R.id.lyricsPanel);
+        lyricsScroll = findViewById(R.id.lyricsScroll);
+        lyricsText = findViewById(R.id.lyricsText);
+        lyricsScrollSpinner = findViewById(R.id.lyricsScrollSpinner);
+        lyricsText.setTextSize(prefs().getFloat(P_LYR_SIZE, 24f));
+        lyricsScrollSpinner.setAdapter(adapter(new String[]{"Tự cuộn: tắt", "Tự cuộn: chậm", "Tự cuộn: vừa",
+                "Tự cuộn: nhanh"}));
+        lyricsScrollSpinner.setSelection(prefs().getInt(P_LYR_SPEED, 0));
+        lyricsScrollSpinner.setOnItemSelectedListener(onSelect(i -> prefs().edit().putInt(P_LYR_SPEED, i).apply()));
+        findViewById(R.id.lyricsBtn).setOnClickListener(v -> {
+            if (lyricsPanel.getVisibility() == View.VISIBLE) {
+                lyricsPanel.setVisibility(View.GONE);
+            } else {
+                lyricsPanel.setVisibility(View.VISIBLE);
+                if (lyricsRaw.trim().isEmpty()) editLyrics();
+            }
+        });
+        findViewById(R.id.lyricsCloseBtn).setOnClickListener(v -> lyricsPanel.setVisibility(View.GONE));
+        findViewById(R.id.lyricsEditBtn).setOnClickListener(v -> editLyrics());
+        findViewById(R.id.lyricsSmallerBtn).setOnClickListener(v -> changeLyricsSize(-2));
+        findViewById(R.id.lyricsBiggerBtn).setOnClickListener(v -> changeLyricsSize(+2));
+        // chạm vào một câu (lời có mốc thời gian) → đặt con trỏ tới câu đó
+        lyricsText.setOnTouchListener((v, ev) -> {
+            if (ev.getAction() == MotionEvent.ACTION_UP && lyrics.timed && !engine.isRecording()
+                    && lyricsText.getLayout() != null) {
+                int line = lyricsText.getLayout().getLineForVertical((int) ev.getY() - lyricsText.getTotalPaddingTop());
+                int off = lyricsText.getLayout().getLineStart(line);
+                for (Lyrics.Line l : lyrics.lines) {
+                    if (off >= l.start && off <= l.end) {
+                        long f = StudioMath.msToFrames(l.timeMs, project.sampleRate);
+                        timeline.cursor = f;
+                        timeline.ensureVisible(f);
+                        onCursorChanged(f);
+                        timeline.invalidate();
+                        break;
+                    }
+                }
+            }
+            return false;
+        });
+    }
+
+    private File lyricsFile() {
+        return new File(project.dir, "lyrics.txt");
+    }
+
+    private void loadLyrics() {
+        try {
+            File f = lyricsFile();
+            lyricsRaw = f.exists() ? StudioProject.readText(f) : "";
+        } catch (Exception e) {
+            lyricsRaw = "";
+        }
+        renderLyrics();
+    }
+
+    private void renderLyrics() {
+        lyrics = Lyrics.parse(lyricsRaw);
+        lyricsLine = -2;
+        lyricsScrollSpinner.setVisibility(lyrics.timed ? View.GONE : View.VISIBLE);
+        if (lyrics.display.trim().isEmpty()) {
+            lyricsText.setText("Chưa có lời — bấm ✎ Sửa lời để dán lời bài hát");
+        } else {
+            lyricsText.setText(lyrics.display);
+        }
+        lyricsScroll.scrollTo(0, 0);
+    }
+
+    private void editLyrics() {
+        EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        e.setMinLines(8);
+        e.setMaxLines(14);
+        e.setGravity(android.view.Gravity.TOP);
+        e.setText(lyricsRaw);
+        e.setHint("Dán lời bài hát vào đây.\n\nMẹo: dùng định dạng LRC, ví dụ\n[00:12.50] Câu hát đầu tiên\n"
+                + "để dòng đang hát tự sáng lên theo nhạc.");
+        new AlertDialog.Builder(this).setTitle("Lời bài hát").setView(e)
+                .setPositiveButton("Lưu", (d, w) -> saveLyrics(e.getText().toString()))
+                .setNeutralButton("Xoá hết", (d, w) -> saveLyrics(""))
+                .setNegativeButton("Huỷ", null).show();
+    }
+
+    private void saveLyrics(String text) {
+        lyricsRaw = text;
+        try (java.io.OutputStream os = new java.io.FileOutputStream(lyricsFile())) {
+            os.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception ex) {
+            toast("Không lưu được lời: " + ex.getMessage());
+        }
+        renderLyrics();
+        if (lyrics.timed) toast("Lời có mốc thời gian — dòng đang hát sẽ tự sáng và cuộn theo nhạc");
+    }
+
+    private void changeLyricsSize(int delta) {
+        float sp = Math.max(14f, Math.min(48f, prefs().getFloat(P_LYR_SIZE, 24f) + delta));
+        prefs().edit().putFloat(P_LYR_SIZE, sp).apply();
+        lyricsText.setTextSize(sp);
+        lyricsLine = -2;
+    }
+
+    /** Gọi mỗi khung hình: tô sáng câu đang hát (LRC) hoặc tự cuộn (lời thường). */
+    private void updateLyrics(long ms) {
+        if (lyricsPanel == null || lyricsPanel.getVisibility() != View.VISIBLE) return;
+        boolean running = engine.isPlaying() || engine.isRecording();
+        if (lyrics.timed) {
+            int idx = lyrics.indexAt(ms);
+            if (idx == lyricsLine) return;
+            lyricsLine = idx;
+            android.text.SpannableString sp = new android.text.SpannableString(lyrics.display);
+            sp.setSpan(new android.text.style.ForegroundColorSpan(0xFF8A8D95), 0, sp.length(), 0);
+            if (idx >= 0) {
+                Lyrics.Line l = lyrics.lines.get(idx);
+                sp.setSpan(new android.text.style.ForegroundColorSpan(0xFFFFD54F), l.start, l.end, 0);
+                sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), l.start, l.end, 0);
+                sp.setSpan(new android.text.style.RelativeSizeSpan(1.12f), l.start, l.end, 0);
+            }
+            lyricsText.setText(sp);
+            if (idx >= 0) {
+                final int start = lyrics.lines.get(idx).start;
+                lyricsText.post(() -> {
+                    android.text.Layout lay = lyricsText.getLayout();
+                    if (lay == null) return;
+                    int y = lay.getLineTop(lay.getLineForOffset(start)) + lyricsText.getTotalPaddingTop()
+                            - lyricsScroll.getHeight() / 3;
+                    lyricsScroll.smoothScrollTo(0, Math.max(0, y));
+                });
+            }
+        } else if (running) {
+            int sel = Math.max(0, lyricsScrollSpinner.getSelectedItemPosition());
+            lyricsScrollAcc += LYR_SPEEDS[sel] * getResources().getDisplayMetrics().density * 0.033f;
+            int dy = (int) lyricsScrollAcc;
+            if (dy != 0) {
+                lyricsScroll.scrollBy(0, dy);
+                lyricsScrollAcc -= dy;
+            }
+        }
     }
 
     // ================================================================== bù trễ

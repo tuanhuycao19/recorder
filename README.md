@@ -15,6 +15,9 @@ Mở app → **🎚 PHÒNG THU TRÊN ĐIỆN THOẠI**. Dùng được khi khôn
 - **Phát kèm khi ghi**: khi ghi, các track khác phát cùng lúc để hát/đàn theo. Bản ghi tự căn theo mốc thời gian phần cứng của loa và micro (cùng đồng hồ trong máy).
 - **Dịch track để khớp nhịp**: chọn track → nút **◀ Sớm / Muộn ▶** với bước 1, 5, 10, 20, 50, 100, 500, 1000 ms (giữ nút để dịch liên tục). Bấm **"Ghi nhớ độ lệch này"** để các lần ghi sau tự bù đúng lượng đó. Chỉnh tay trong *⚙ Bù trễ*.
 - **Xuất**: bản mix (các track đang bật), từng track đã chọn (mỗi track một file, có thể giữ căn từ 0:00 để ghép trong phần mềm khác), hoặc mix các track đã chọn. Định dạng WAV (không nén) hoặc M4A (AAC 256 kbps). File lưu vào **Music/WifiRecorder**, có nút **Chia sẻ** (Zalo, Messenger, Drive...).
+- **Lời bài hát khi hát**: nút **📝 Lời** mở bảng lời chiếm nửa màn hình (nửa dưới vẫn là các track). *✎ Sửa lời* để dán lời, A−/A+ đổi cỡ chữ, lời lưu theo từng dự án.
+  - Lời thường: tự cuộn khi đang phát/ghi (tắt / chậm / vừa / nhanh).
+  - Lời có mốc thời gian dạng LRC (`[00:12.50] Câu hát`): dòng đang hát tự sáng màu vàng và cuộn theo nhạc như karaoke; chạm vào một câu để nhảy tới đoạn đó.
 - Chạm để đặt con trỏ · vuốt để cuộn · chụm 2 ngón để phóng to · chạm đúp để xem toàn bộ.
 - Nên đeo **tai nghe có dây** khi ghi kèm nhạc. Giữ app mở khi ghi (Android không cho app chạy nền dùng micro).
 
