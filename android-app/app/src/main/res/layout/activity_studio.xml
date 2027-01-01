@@ -134,19 +134,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="150dp"
-                android:popupBackground="#FFFFFF" />
+                android:popupBackground="#3A3D45" />
 
             <Spinner
                 android:id="@+id/modeSpinner"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:popupBackground="#FFFFFF" />
+                android:popupBackground="#3A3D45" />
 
             <Spinner
                 android:id="@+id/chanSpinner"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:popupBackground="#FFFFFF" />
+                android:popupBackground="#3A3D45" />
 
             <CheckBox
                 android:id="@+id/overdubCheck"
@@ -287,7 +287,8 @@
                 <Spinner
                     android:id="@+id/stepSpinner"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:popupBackground="#3A3D45" />
             </LinearLayout>
 
             <Button
