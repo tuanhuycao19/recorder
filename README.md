@@ -5,6 +5,19 @@
 - **App Windows** (`windows-app/`): giao diện chỉnh sửa kiểu Audacity — ghi âm từ micro máy tính hoặc điện thoại thẳng vào track, sửa nhiều track, áp hiệu ứng, xuất **MP3** (128–320 kbps) / WAV / FLAC.
 - **App Android** (`android-app/`, file APK): biến điện thoại thành micro không dây. Tự tìm máy tính trong mạng WiFi, nhận lệnh ghi/dừng từ máy tính, hoặc tự ghi ngay trên điện thoại.
 
+## Phòng thu trên điện thoại (app Android)
+
+Mở app → **🎚 PHÒNG THU TRÊN ĐIỆN THOẠI**. Dùng được khi không có máy tính.
+
+- **Nhiều track**: mỗi lần bấm ● tạo một track mới tại vị trí con trỏ. Mỗi track có Tắt tiếng / Solo / âm lượng (−24…+12 dB), đổi tên, xoá, đặt tại con trỏ.
+- **Chọn nguồn micro**: micro trong máy (nhiều micro nếu máy có), micro tai nghe có dây, micro USB, Bluetooth; và kiểu thu (Tự động, Micro thường, Micro quay phim, Giọng nói, Không xử lý). Mono hoặc Stereo.
+- **Nhập nhạc**: *＋ Nhập nhạc* chọn một hoặc nhiều file MP3, M4A, WAV, FLAC, OGG (hoặc video, lấy phần tiếng) làm nhạc nền.
+- **Phát kèm khi ghi**: khi ghi, các track khác phát cùng lúc để hát/đàn theo. Bản ghi tự căn theo mốc thời gian phần cứng của loa và micro (cùng đồng hồ trong máy).
+- **Dịch track để khớp nhịp**: chọn track → nút **◀ Sớm / Muộn ▶** với bước 1, 5, 10, 20, 50, 100, 500, 1000 ms (giữ nút để dịch liên tục). Bấm **"Ghi nhớ độ lệch này"** để các lần ghi sau tự bù đúng lượng đó. Chỉnh tay trong *⚙ Bù trễ*.
+- **Xuất**: bản mix (các track đang bật), từng track đã chọn (mỗi track một file, có thể giữ căn từ 0:00 để ghép trong phần mềm khác), hoặc mix các track đã chọn. Định dạng WAV (không nén) hoặc M4A (AAC 256 kbps). File lưu vào **Music/WifiRecorder**, có nút **Chia sẻ** (Zalo, Messenger, Drive...).
+- Chạm để đặt con trỏ · vuốt để cuộn · chụm 2 ngón để phóng to · chạm đúp để xem toàn bộ.
+- Nên đeo **tai nghe có dây** khi ghi kèm nhạc. Giữ app mở khi ghi (Android không cho app chạy nền dùng micro).
+
 ## Trình chỉnh sửa (app Windows)
 
 - **Nhiều track**: mỗi lần ghi tạo track mới tại vị trí con trỏ; nhập thêm file MP3/WAV/FLAC/OGG (kéo thả được). Mỗi track có Tắt tiếng / Solo / âm lượng / cân bằng trái-phải, kéo mép dưới để đổi chiều cao.

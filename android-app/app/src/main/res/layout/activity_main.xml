@@ -10,6 +10,25 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <Button
+            android:id="@+id/studioBtn"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#37474F"
+            android:text="🎚  PHÒNG THU TRÊN ĐIỆN THOẠI\nGhi nhiều track · nhập nhạc · xuất mix"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="4dp"
+            android:text="Hoặc dùng điện thoại làm micro WiFi cho máy tính:"
+            android:textColor="#555555"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/status"
             android:layout_width="match_parent"

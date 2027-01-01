@@ -45,7 +45,7 @@ jobs:
       # Runner ubuntu-latest đã có sẵn Android SDK (ANDROID_HOME); AGP tự tải platform còn thiếu
       - name: Build APK
         working-directory: android-app
-        run: ./gradlew --no-daemon assembleRelease
+        run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease
       - name: Đổi tên APK
         run: cp android-app/app/build/outputs/apk/release/app-release.apk WifiRecorder.apk
       - uses: actions/upload-artifact@v4

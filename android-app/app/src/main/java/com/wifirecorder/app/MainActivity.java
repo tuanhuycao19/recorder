@@ -129,6 +129,7 @@ public class MainActivity extends Activity implements RecorderService.Listener {
             }
         });
 
+        findViewById(R.id.studioBtn).setOnClickListener(v -> startActivity(new Intent(this, StudioActivity.class)));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ensurePermissions(null);
     }

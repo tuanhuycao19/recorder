@@ -70,7 +70,7 @@ public class RecorderService extends Service {
     static final String PREF_CHANNELS = "channels";
     static final String PREF_KEEP_FILES = "keep_files";
 
-    static final String APP_VERSION = "1.0.0";
+    static final String APP_VERSION = "1.1.0";
     private static final String CHANNEL_ID = "recorder";
     private static final int NOTIF_ID = 1;
     private static final int READ_TIMEOUT_MS = 15000;
